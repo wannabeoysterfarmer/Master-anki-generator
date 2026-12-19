@@ -32,8 +32,10 @@ class Workflow(unittest.TestCase):
         button("Clear all").click().run()
         self.assertTrue(button("Generate cards").disabled)
         button("Select all").click().run()
-        with patch("engine.request", side_effect=["Phase change", [CARD], [CARD, CARD, CARD.model_copy(update={"pages":[55]})]]):
+        with patch("engine.request", side_effect=["Phase change", [CARD], [CARD, CARD, CARD.model_copy(update={"pages":[55]})]]) as request:
+            app.secrets["OPENAI_MODEL"] = "gpt-4o-mini"
             button("Generate cards").click().run()
+            self.assertEqual(request.call_args.args[1], "gpt-6-luna")
         self.assertFalse(app.exception)
         self.assertEqual(len(app.session_state["cards"]), 1)
         app.text_area[1].set_value("Heat <input>")
