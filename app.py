@@ -9,7 +9,7 @@ from openai import OpenAI
 from engine import MODES, checked, evidence, generate, render, unique
 from exporter import package
 
-st.set_page_config(page_title="Master Anki Generator", page_icon="📚")
+st.set_page_config(page_title="Master Anki Generator", page_icon="📚", layout="wide")
 state = st.session_state
 
 
@@ -95,7 +95,9 @@ def review(doc, title, client, model):
 
 def workspace(doc, title):
     key = setting("OPENAI_API_KEY")
-    model = setting("OPENAI_MODEL", "gpt-4o-mini")
+    model = setting("OPENAI_MODEL", "gpt-6-luna")
+    if model in {"gpt-4o-mini", "gpt-4o-mini-2024-07-18"}:
+        model = "gpt-6-luna"
     client = OpenAI(api_key=key, timeout=90, max_retries=2) if key else None
     if not client:
         st.info("Preview is available. Set OPENAI_API_KEY in Streamlit secrets or the environment to generate cards.")
@@ -153,9 +155,14 @@ def workspace(doc, title):
         review(doc, title, client, model)
 
 
-st.title("Master Anki Generator")
-st.write("Turn lecture slides into questions you can explain in your own words.")
-upload = st.file_uploader("Choose a lecture PDF", type="pdf")
+from studio import header, steps
+
+header()
+with st.container(key="studio"):
+    progress_slot = st.empty()
+    upload = st.file_uploader("Choose a lecture PDF", type="pdf", key="lecture", label_visibility="collapsed")
+with st.container(key="note"):
+    st.html("Only upload materials you have permission to share with OpenAI.<br>Some in-house lectures may be copyrighted or restricted by your school.")
 raw = upload.getvalue() if upload else b""
 digest = hashlib.sha256(raw).hexdigest()
 if state.get("digest") != digest:
@@ -173,3 +180,7 @@ if upload:
             st.error("Choose an unlocked PDF with at least one page.")
         else:
             workspace(pdf, Path(upload.name).stem)
+
+
+with progress_slot:
+    steps()

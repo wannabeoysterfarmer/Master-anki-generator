@@ -16,10 +16,10 @@ Preview works without a key. For generation, set OPENAI_API_KEY in your environm
 
 ```toml
 OPENAI_API_KEY = "replace-with-your-key"
-OPENAI_MODEL = "gpt-4o-mini"
+OPENAI_MODEL = "gpt-6-luna"
 ```
 
-The model setting is optional. Use a Chat Completions model supporting images and structured outputs. Never commit secrets.
+The model setting is optional. Existing GPT-4o mini settings automatically use gpt-6-luna. Use a Chat Completions model supporting images and structured outputs. Never commit secrets.
 
 ## Deploy from GitHub
 
