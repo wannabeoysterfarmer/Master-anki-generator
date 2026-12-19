@@ -1,0 +1,42 @@
+[data-testid=stHeader], [data-testid=stToolbar]{display:none}
+.stApp{background:#f7f8f3;color:#153e34}
+.stMainBlockContainer{max-width:1000px;padding:26px 36px 50px}
+.brand{display:flex;align-items:center;gap:11px;font:700 20px Arial,sans-serif;letter-spacing:-.8px}
+[data-testid=stPopover]{display:flex;justify-content:flex-end}
+[data-testid=stPopover] button{background:transparent;border:none;color:#315c50}
+.intro{display:flex;align-items:center;justify-content:space-between;padding:20px 3% 19px 1%;border-top:1px solid #dde4dc;margin-top:6px}
+.intro img{width:36%;max-width:324px;transform:rotate(-4deg)}
+.intro h1{font:500 clamp(40px,6vw,65px)/1.02 Georgia,serif;letter-spacing:-.054em;color:#11392f;padding:0;margin:0}
+.intro em{color:#08765f}
+.subtitle{font-size:17px;line-height:1.48;color:#536a63;max-width:435px;margin-top:16px}
+.st-key-studio{background:white;border:1px solid #dde5df;border-radius:22px;box-shadow:0 8px 24px #123b3010;padding:24px 30px 26px}
+.steps,.steps span,.steps b{display:flex;align-items:center;justify-content:center}
+.steps{gap:18px;font-size:15px;font-weight:600;color:#75847f;padding:0 0 6px}
+.steps span{gap:9px}
+.steps b{font:600 14px Arial;width:29px;height:29px;border-radius:50%;background:#edf1ee}
+.steps i{height:1px;width:10%;background:#dce5df}
+.steps .active{color:#056c55}
+.steps .active b{background:#08765f;color:white}
+[data-testid=stFileUploaderDropzone]{background:#f4faf6;border:1.6px dashed #83b6a4;border-radius:15px;display:flex;flex-direction:column;justify-content:center;gap:15px;min-height:226px;padding:24px}
+[data-testid=stFileUploaderDropzone] button{background:#08765f;border:0;color:white;border-radius:10px;padding:10px 26px;font-weight:600}
+[data-testid=stFileUploaderDropzone] button:hover{background:#045441;color:white}
+[data-testid=stFileUploaderDropzoneInstructions]{display:none}
+[data-testid=stFileUploaderDropzone]:before{content:"";width:54px;height:54px;background:#def1e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23087359' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5'/%3E%3C/svg%3E") center/26px no-repeat;border-radius:16px}
+[data-testid=stFileUploaderDropzone] button:before{content:"Choose PDF";font-size:15px}
+[data-testid=stFileUploaderDropzone] button>*{display:none}
+[data-testid=stFileUploaderDropzone]:after{content:"or drop your lecture PDF here  ·  Max 50 MB";font-size:14px;color:#526b62}
+.st-key-note{max-width:790px;margin:auto;text-align:center;color:#586f65;font-size:14px;line-height:1.5;padding:5px 12px}
+.st-key-studio:has([data-testid=stFileUploaderFile]) [data-testid=stFileUploaderDropzone]{display:none}
+@media(max-width:640px){
+.stMainBlockContainer{padding:16px}
+.stMainBlockContainer>div>div:first-child [data-testid=stHorizontalBlock]{flex-wrap:nowrap}
+.brand{font-size:16px;gap:5px}.brand svg{width:32px;flex-shrink:0}
+.intro{position:relative;padding:20px 0 8px}.intro img{position:absolute;right:0;top:20px;width:25%}
+.intro h1{font-size:8.7vw}.subtitle{font-size:15px}.st-key-studio{padding:16px 10px}
+.steps{gap:5px;font-size:12px}.steps span{gap:4px}.steps b{width:20px;height:20px;font-size:11px}.steps i{width:4%}
+[data-testid=stFileUploaderDropzone]{padding:12px;text-align:center}
+}
+[data-testid=stFileUploaderDropzone]{align-items:center!important}
+.brand img{width:39px}
+[data-testid=stExpander], [data-testid=stVerticalBlockBorderWrapper]{background:white;border-radius:14px}
+
