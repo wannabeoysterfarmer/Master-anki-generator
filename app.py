@@ -95,7 +95,9 @@ def review(doc, title, client, model):
 
 def workspace(doc, title):
     key = setting("OPENAI_API_KEY")
-    model = setting("OPENAI_MODEL", "gpt-4o-mini")
+    model = setting("OPENAI_MODEL", "gpt-6-luna")
+    if model in {"gpt-4o-mini", "gpt-4o-mini-2024-07-18"}:
+        model = "gpt-6-luna"
     client = OpenAI(api_key=key, timeout=90, max_retries=2) if key else None
     if not client:
         st.info("Preview is available. Set OPENAI_API_KEY in Streamlit secrets or the environment to generate cards.")
